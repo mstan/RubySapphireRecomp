@@ -47,6 +47,20 @@ per game). Their Gen3 siblings live in
 
 ---
 
+### Viewport sizes
+
+#### Ruby
+
+| Original | Landscape | Portrait |
+| --- | --- | --- |
+| ![Ruby — Original](docs/screenshots/ruby-normal.png) | ![Ruby — Landscape](docs/screenshots/ruby-landscape.png) | ![Ruby — Portrait](docs/screenshots/ruby-portrait.png) |
+
+#### Sapphire
+
+| Original | Landscape | Portrait |
+| --- | --- | --- |
+| ![Sapphire — Original](docs/screenshots/sapphire-normal.png) | ![Sapphire — Landscape](docs/screenshots/sapphire-landscape.png) | ![Sapphire — Portrait](docs/screenshots/sapphire-portrait.png) |
+
 ## What "static recompilation" means here
 
 The ROM's **ARM7TDMI machine code is statically translated to native C** — every
