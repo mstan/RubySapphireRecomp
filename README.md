@@ -141,12 +141,10 @@ emitter gaps that close over time. Self-improvement is on by default; set
 toolchain (`gcc`/`g++`), CMake 3.16+, Ninja, and SDL2 (mingw64 package). Builds
 are invoked from PowerShell with the mingw64 toolchain on `PATH`.
 
-**1. Clone this repo next to `gbarecomp`** (the game repo builds against the
-sibling engine checkout on `main`):
+**1. Clone with the pinned engine and UI:**
 
 ```
-git clone https://github.com/mstan/gbarecomp.git
-git clone https://github.com/mstan/RubySapphireRecomp.git
+git clone --recursive https://github.com/mstan/RubySapphireRecomp.git
 cd RubySapphireRecomp
 ```
 
@@ -154,21 +152,21 @@ cd RubySapphireRecomp
 `variants/sapphire/roms/sapphire_usa.gba` (SHA-1s above). ROMs are gitignored and
 never committed.
 
-**3. Recompile + build.** The committed `variants/*/symbols/*.toml` are the
-importer output, so you can regenerate the C and build directly:
+**3. Recompile + build.** The shared builder uses the committed variant
+symbol metadata, generates code in the build tree, and builds the quick HLE
+profile:
 
 ```powershell
-# from PowerShell, mingw64 on PATH
-gba_recompile --rom variants/ruby/roms/ruby_usa.gba --config variants/ruby/game.toml --config variants/ruby/symbols/AXVE_symbols.toml --symbols variants/ruby/symbols/imported_symbols.tsv --data-symbols variants/ruby/symbols/imported_data_symbols.tsv --codegen-shards 64 --out variants/ruby/generated
-cmake -S . -B build -G Ninja
-cmake --build build --target RubyRecomp
+python gbarecomp/tools/consumer_build.py --project-root . `
+  --variant ruby --rom variants/ruby/roms/ruby_usa.gba `
+  --bios path/to/gba_bios.bin --build-dir build-ruby --profile quick
 ```
 
-(`gba_recompile` is built from the `gbarecomp` checkout; see that repo's README.)
-For Sapphire, replace `ruby` with `sapphire`, `AXVE` with `AXPE`, and build
-`SapphireRecomp`. Pass the imported function seeds explicitly; the overlay
-supplies code-copy and data-range metadata, but does not load that TSV.
-The generated code uses bounded shards; expect a multi-minute compile.
+For the other cartridge, replace `ruby` with `sapphire`. Each variant
+has its own generated corpus and native executable. To package a release, use a
+separate build directory and select `--profile release --package --version X.Y.Z`
+(replace `X.Y.Z` with the intended version). The shared guard rejects quick, LLE
+or diagnostics-enabled packaging inputs.
 
 ## License
 
