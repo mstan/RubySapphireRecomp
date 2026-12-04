@@ -1,0 +1,35 @@
+{
+  "version": "0.0.12",
+  "name": "Pok\u00e9mon Ruby and Sapphire",
+  "target": "RubyRecomp",
+  "repository": "mstan/RubySapphireRecomp",
+  "default_variant": "ruby",
+  "package": null,
+  "docs": null,
+  "launcher": null,
+  "artwork": null,
+  "variants": {
+    "ruby": {
+      "config": "variants/ruby/game.toml",
+      "generated": "generated",
+      "rom_sha1": "610b96a9c9a7d03d2bafb655e7560ccff1a6d894",
+      "target": "RubyRecomp",
+      "config_overlays": [
+        "variants/ruby/symbols/AXVE_symbols.toml"
+      ],
+      "symbols": "variants/ruby/symbols/imported_symbols.tsv",
+      "data_symbols": "variants/ruby/symbols/imported_data_symbols.tsv"
+    },
+    "sapphire": {
+      "config": "variants/sapphire/game.toml",
+      "generated": "generated",
+      "rom_sha1": "4722efb8cd45772ca32555b98fd3b9719f8e60a9",
+      "target": "SapphireRecomp",
+      "config_overlays": [
+        "variants/sapphire/symbols/AXPE_symbols.toml"
+      ],
+      "symbols": "variants/sapphire/symbols/imported_symbols.tsv",
+      "data_symbols": "variants/sapphire/symbols/imported_data_symbols.tsv"
+    }
+  }
+}
