@@ -39,10 +39,6 @@ per game). Their Gen3 siblings live in
 
 ## Screenshots
 
-| Pokémon Ruby | Pokémon Sapphire |
-|---|---|
-| ![Pokémon Ruby — title screen, native recompiled build](docs/screenshots/ruby.png) | ![Pokémon Sapphire — title screen, native recompiled build](docs/screenshots/sapphire.png) |
-
 *Native recompiled builds (no emulator), captured running the original ROMs.*
 
 ---
@@ -78,10 +74,10 @@ redistributed**; you supply your own legally-dumped copy.
 
 ## Variants
 
-| Target           | Game              | ROM (USA)   | SHA-1                                      | Debug port |
-|------------------|-------------------|-------------|-------------------------------------------|------------|
-| `RubyRecomp`     | Pokémon Ruby      | rev1        | `610b96a9c9a7d03d2bafb655e7560ccff1a6d894` | 19872      |
-| `SapphireRecomp` | Pokémon Sapphire  | rev1        | `4722efb8cd45772ca32555b98fd3b9719f8e60a9` | 19882      |
+| Target           | Game              | ROM (USA)   | SHA-1                                      |
+|------------------|-------------------|-------------|-------------------------------------------|
+| `RubyRecomp`     | Pokémon Ruby      | rev1        | `610b96a9c9a7d03d2bafb655e7560ccff1a6d894` |
+| `SapphireRecomp` | Pokémon Sapphire  | rev1        | `4722efb8cd45772ca32555b98fd3b9719f8e60a9` |
 
 The runtime **refuses to launch on an unrecognized ROM** — the SHA-1 must match.
 
@@ -104,15 +100,16 @@ reveals more scenery and NPCs horizontally or vertically at the original
 pixel scale. Field menus follow the viewport edges; battles and full-screen
 interfaces stay centered. Distant NPCs use idle poses with native AI and
 interaction ranges. This optional feature targets the USA rev1 ROMs listed
-above. See the engine's [renderer notes](gbarecomp/docs/GEN3_ADAPTIVE_VIEW.md).
+above. See the engine's [renderer notes](https://github.com/mstan/gbarecomp/blob/main/docs/GEN3_ADAPTIVE_VIEW.md).
 
 | GBA button | Keyboard      |
 |------------|---------------|
 | D-Pad      | Arrow keys    |
-| A          | Z             |
-| B          | X             |
+| A          | X             |
+| B          | Z             |
+| L / R      | C / V         |
 | Start      | Enter         |
-| Select     | Backspace     |
+| Select     | Right Shift   |
 
 Save states: **Shift+F1–F9** save to a slot, **F1–F9** load it.
 
