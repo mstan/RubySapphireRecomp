@@ -40,6 +40,7 @@ namespace {
 void configure_game(gbarecomp::RunOptions& opts, bool mobile) {
     (void)mobile;
     opts.launcher_native_save_bytes = 128u * 1024u;
+    opts.bios_free_supported = true;
     opts.builtin_game_name = GBARECOMP_BUILTIN_NAME;
     opts.builtin_rom_sha1  = (sizeof(GBARECOMP_BUILTIN_SHA1) > 1)
                                  ? GBARECOMP_BUILTIN_SHA1

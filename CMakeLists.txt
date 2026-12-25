@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(RubySapphireRecomp VERSION 0.0.12 LANGUAGES C CXX)
+project(RubySapphireRecomp VERSION 0.0.13 LANGUAGES C CXX)
 set(GBARECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/gbarecomp" CACHE PATH "Shared engine")
 include("${GBARECOMP_ROOT}/cmake/GbaGame.cmake")
 include("${GBARECOMP_ROOT}/cmake/GbaGen3View.cmake")
